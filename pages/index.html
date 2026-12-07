@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src https://data-api.binance.vision wss://data-stream.binance.vision; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101720">
+  <meta name="description" content="TurboCharts — independent open-source cryptocurrency charting.">
+  <title>TurboCharts</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./model.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <a class="brand" href="./" aria-label="TurboCharts"><span class="brand-mark" aria-hidden="true">◈</span> TurboCharts</a>
+    <span class="version" data-i18n="browserMode">نسخة المتصفح</span>
+    <button id="lang" class="quiet" type="button">English</button>
+  </header>
+  <main>
+    <div class="intro"><div><h1 data-i18n="heading">مساحة لتحليلك.</h1><p data-i18n="subtitle">شارتات العملات الرقمية، بهوية مستقلة وكود مفتوح.</p></div><span class="source" data-i18n="source">Binance · بيانات عامة</span></div>
+    <div class="workspace">
+      <section class="panel terminal" aria-labelledby="chart-title">
+        <div class="toolbar">
+          <label><span data-i18n="asset">الأصل</span><select id="symbol"></select></label>
+          <label><span data-i18n="timeframe">الإطار الزمني</span><select id="interval"></select></label>
+          <label><span data-i18n="chartType">نوع الشارت</span><select id="kind"><option value="Candlestick" data-i18n="Candlestick">شموع</option><option value="Line" data-i18n="Line">خط</option><option value="Bar" data-i18n="Bar">أعمدة</option><option value="Heikin Ashi" data-i18n="Heikin Ashi">هيكن آشي</option></select></label>
+          <button id="ma" type="button" aria-pressed="false">MA 20</button>
+          <button id="reload" class="quiet" type="button" data-i18n="retry">تحديث الاتصال</button>
+        </div>
+        <div class="quote"><div><h2 id="chart-title">BTC / USDT</h2><p id="price" class="price" dir="ltr">—</p></div><div class="feed-info"><span id="market-status" role="status" aria-live="polite"></span><span id="updated"></span></div></div>
+        <div id="ohlc" class="ohlc" dir="ltr"></div>
+        <div class="canvas-wrap"><canvas id="chart" height="420" aria-label="Price chart"></canvas><p id="chart-empty" class="empty" data-i18n="loading">جاري تحميل بيانات السوق…</p></div>
+        <div class="chart-tools">
+          <label><span data-i18n="drawing">أداة الرسم</span><select id="tool"><option value="None" data-i18n="None">المؤشر</option><option value="Trend" data-i18n="Trend">خط اتجاه</option><option value="Rectangle" data-i18n="Rectangle">مستطيل</option><option value="Fibonacci" data-i18n="Fibonacci">فيبوناتشي</option><option value="Channel" data-i18n="Channel">قناة موازية تقريبية</option></select></label>
+          <button id="clear" class="quiet" type="button" data-i18n="clear">مسح الرسم</button><button id="zoom" class="quiet" type="button" data-i18n="zoomIn">تكبير +</button><button id="out" class="quiet" type="button" data-i18n="zoomOut">تصغير −</button>
+          <span id="drawing-hint" class="muted"></span>
+        </div>
+        <div class="layout-controls"><label><span data-i18n="layoutName">اسم التخطيط</span><input id="layout-name" maxlength="80" data-placeholder="layoutNameHint" placeholder="تحليل جديد"></label><button id="save" class="primary" type="button" data-i18n="save">حفظ محلي</button><label><span data-i18n="savedLayouts">التخطيطات المحفوظة</span><select id="layout-list"></select></label><button id="restore" type="button" data-i18n="restore">استرجاع</button><button id="delete-layout" class="quiet" type="button" data-i18n="delete">حذف</button></div>
+        <div class="layout-actions"><button id="export" type="button" data-i18n="export">تنزيل التحليل JSON</button><button id="import" type="button" data-i18n="import">استيراد تحليل</button><input id="import-file" type="file" accept=".json,application/json" hidden><span data-i18n="saveHint">الحفظ في هذا المتصفح؛ نزّل نسخة للاحتفاظ بها.</span></div>
+      </section>
+      <aside class="sidebar">
+        <section class="panel watch-panel"><div class="section-heading"><h2 data-i18n="watchlist">قائمة المتابعة</h2><button id="addwatch" class="quiet" type="button" data-i18n="add">+ إضافة</button></div><p class="muted small" data-i18n="localWatch">محفوظة على هذا المتصفح فقط.</p><ul id="watchlist" class="watchlist"></ul></section>
+        <section class="panel local-panel"><h2 data-i18n="localTitle">تحليلاتك على جهازك</h2><p class="muted small" data-i18n="localDescription">التخطيطات وقائمة المتابعة والتنبيهات محفوظة في هذا المتصفح، بدون حساب. مسح بيانات المتصفح يزيلها؛ نزّل نسخة JSON من تحليلك.</p></section>
+        <section class="panel alerts-panel"><div class="section-heading"><h2 data-i18n="alerts">تنبيهات الأسعار</h2><button id="refresh" class="quiet" type="button" data-i18n="refresh">إعادة الاتصال</button></div><p class="muted small" data-i18n="alertsHint">تراقب الأسعار أثناء فتح الصفحة واتصالها بالمصدر. تظهر هنا فقط، ولا تعمل بعد إغلاق الصفحة.</p><p id="alerts-status" class="muted small" role="status" aria-live="polite"></p><form id="alert-form"><label><span data-i18n="target">السعر المستهدف</span><input id="target" name="price" type="number" min="0.00000001" step="any" required placeholder="0.00" dir="ltr"></label><label><span data-i18n="condition">الشرط</span><select id="direction"><option value="above" data-i18n="above">أعلى من أو يساوي</option><option value="below" data-i18n="below">أقل من أو يساوي</option></select></label><button id="alert" type="submit" data-i18n="setAlert">إضافة تنبيه للأصل الحالي</button></form><ul id="alerts" class="alerts-list"></ul></section>
+      </aside>
+    </div>
+    <p id="notice" class="notice" role="status" aria-live="polite" hidden></p>
+    <footer><span data-i18n="footer">TurboCharts · مشروع مفتوح المصدر بترخيص MIT</span><p data-i18n="limits">البيانات من Binance مباشرة. قد يقيّد المصدر الوصول حسب موقعك. التنبيهات المحلية تحتاج صفحة مفتوحة واتصالًا نشطًا، وقد يؤخّرها المتصفح في الخلفية.</p></footer>
+  </main>
+</body>
+</html>

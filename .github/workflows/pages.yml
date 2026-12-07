@@ -1,0 +1,52 @@
+name: Publish TurboCharts website
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "pages/**"
+      - "tests/pages.test.cjs"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Check and package website
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+      - name: Check browser JavaScript
+        run: |
+          node --check pages/model.js
+          node --check pages/app.js
+          node --test tests/pages.test.cjs
+      - name: Package only the public website
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: pages
+  deploy:
+    name: Deploy website
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Read Pages settings (enable GitHub Actions in Settings > Pages first)
+        uses: actions/configure-pages@v5
+      - name: Publish website
+        id: deployment
+        uses: actions/deploy-pages@v4
