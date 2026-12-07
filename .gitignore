@@ -4,3 +4,12 @@ __pycache__/
 *.db-shm
 .env
 .venv/
+.env.*
+!.env.example
+.pytest_cache/
+.coverage
+htmlcov/
+*.pyc
+*.log
+node_modules/
+test-results/

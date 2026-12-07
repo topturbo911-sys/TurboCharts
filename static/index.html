@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101720">
+  <meta name="description" content="TurboCharts — independent open-source cryptocurrency charting.">
+  <title>TurboCharts</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <a class="brand" href="/" aria-label="TurboCharts"><span class="brand-mark" aria-hidden="true">◈</span> TurboCharts</a>
+    <span class="version" data-i18n="prototype">نسخة أولية</span>
+    <button id="lang" class="quiet" type="button">English</button>
+  </header>
+  <main>
+    <div class="intro"><div><h1 data-i18n="heading">مساحة لتحليلك.</h1><p data-i18n="subtitle">شارتات العملات الرقمية، بهوية مستقلة وكود مفتوح.</p></div><span class="source" data-i18n="source">Binance · بيانات عامة</span></div>
+    <div class="workspace">
+      <section class="panel terminal" aria-labelledby="chart-title">
+        <div class="toolbar">
+          <label><span data-i18n="asset">الأصل</span><select id="symbol"></select></label>
+          <label><span data-i18n="timeframe">الإطار الزمني</span><select id="interval"></select></label>
+          <label><span data-i18n="chartType">نوع الشارت</span><select id="kind"><option value="Candlestick" data-i18n="Candlestick">شموع</option><option value="Line" data-i18n="Line">خط</option><option value="Bar" data-i18n="Bar">أعمدة</option><option value="Heikin Ashi" data-i18n="Heikin Ashi">هيكن آشي</option></select></label>
+          <button id="ma" type="button" aria-pressed="false">MA 20</button>
+          <button id="reload" class="quiet" type="button" data-i18n="retry">تحديث الاتصال</button>
+        </div>
+        <div class="quote"><div><h2 id="chart-title">BTC / USDT</h2><p id="price" class="price" dir="ltr">—</p></div><div class="feed-info"><span id="market-status" role="status" aria-live="polite"></span><span id="updated"></span></div></div>
+        <div id="ohlc" class="ohlc" dir="ltr"></div>
+        <div class="canvas-wrap"><canvas id="chart" height="420" aria-label="Price chart"></canvas><p id="chart-empty" class="empty" data-i18n="loading">جاري تحميل بيانات السوق…</p></div>
+        <div class="chart-tools">
+          <label><span data-i18n="drawing">أداة الرسم</span><select id="tool"><option value="None" data-i18n="None">المؤشر</option><option value="Trend" data-i18n="Trend">خط اتجاه</option><option value="Rectangle" data-i18n="Rectangle">مستطيل</option><option value="Fibonacci" data-i18n="Fibonacci">فيبوناتشي</option><option value="Channel" data-i18n="Channel">قناة موازية تقريبية</option></select></label>
+          <button id="clear" class="quiet" type="button" data-i18n="clear">مسح الرسم</button><button id="zoom" class="quiet" type="button" data-i18n="zoomIn">تكبير +</button><button id="out" class="quiet" type="button" data-i18n="zoomOut">تصغير −</button>
+          <span id="drawing-hint" class="muted"></span>
+        </div>
+        <div class="layout-actions"><button id="save" class="primary" type="button" data-auth data-i18n="save">حفظ التخطيط</button><button id="restore" type="button" data-auth data-i18n="restore">استرجاع التخطيط</button><span data-i18n="saveHint">سجّل الدخول لحفظ تحليلك في حسابك.</span></div>
+      </section>
+      <aside class="sidebar">
+        <section class="panel watch-panel"><div class="section-heading"><h2 data-i18n="watchlist">قائمة المتابعة</h2><button id="addwatch" class="quiet" type="button" data-i18n="add">+ إضافة</button></div><p class="muted small" data-i18n="localWatch">محفوظة على هذا المتصفح فقط.</p><ul id="watchlist" class="watchlist"></ul></section>
+        <section class="panel account-panel"><h2 data-i18n="account">حسابك</h2><p id="account-status" class="muted small"></p>
+          <form id="account-form"><label><span data-i18n="email">البريد الإلكتروني</span><input id="email" name="email" type="email" autocomplete="username" required maxlength="254" placeholder="you@example.com" dir="ltr"></label><label><span data-i18n="password">كلمة المرور</span><input id="password" name="password" type="password" autocomplete="current-password" required minlength="10" maxlength="128" data-placeholder="passwordHint" placeholder="10 أحرف على الأقل"></label><div class="button-row"><button id="login" class="primary" type="submit" data-i18n="login">تسجيل الدخول</button><button id="register" type="button" data-i18n="register">حساب جديد</button></div></form>
+          <button id="logout" class="quiet" type="button" hidden data-i18n="logout">تسجيل الخروج</button>
+        </section>
+        <section class="panel alerts-panel"><div class="section-heading"><h2 data-i18n="alerts">تنبيهات الأسعار</h2><button id="refresh" class="quiet" type="button" data-auth data-i18n="refresh">تحديث</button></div><p class="muted small" data-i18n="alertsHint">فحص كل 20 ثانية أثناء عمل الخادم. تظهر التنبيهات هنا فقط.</p><form id="alert-form"><label><span data-i18n="target">السعر المستهدف</span><input id="target" name="price" type="number" min="0.00000001" step="any" required placeholder="0.00" dir="ltr" data-auth></label><label><span data-i18n="condition">الشرط</span><select id="direction" data-auth><option value="above" data-i18n="above">أعلى من أو يساوي</option><option value="below" data-i18n="below">أقل من أو يساوي</option></select></label><button id="alert" type="submit" data-auth data-i18n="setAlert">إضافة تنبيه للأصل الحالي</button></form><ul id="alerts" class="alerts-list"></ul></section>
+      </aside>
+    </div>
+    <p id="notice" class="notice" role="status" aria-live="polite" hidden></p>
+    <footer><span data-i18n="footer">TurboCharts · مشروع مفتوح المصدر بترخيص MIT</span><p data-i18n="limits">الأسعار تُحدّث باستطلاع كل 5 ثوانٍ. قد تنقطع البيانات أو يتوقف الخادم المجاني مؤقتًا؛ تحقّق من المصدر قبل اتخاذ أي قرار.</p></footer>
+  </main>
+</body>
+</html>

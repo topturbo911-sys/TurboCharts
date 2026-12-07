@@ -1,0 +1,27 @@
+# Optional local development. Render uses its native Python runtime, not Docker.
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: turbocharts
+      POSTGRES_USER: turbocharts
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U turbocharts -d turbocharts"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  web:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      DATABASE_URL: postgresql+psycopg://turbocharts:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@db:5432/turbocharts
+      MARKET_URL: https://data-api.binance.vision
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  postgres-data:

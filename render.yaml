@@ -1,0 +1,28 @@
+# Free prototype: Render Postgres expires after 30 days.
+# No credentials belong in this file. Render supplies DATABASE_URL internally.
+services:
+  - type: web
+    name: turbocharts
+    runtime: python
+    plan: free
+    region: frankfurt
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT --workers 1 --ws-max-size 1024 --ws-max-queue 1 --ws-per-message-deflate false
+    healthCheckPath: /health
+    autoDeployTrigger: commit
+    envVars:
+      - key: MARKET_URL
+        value: https://data-api.binance.vision
+      - key: DATABASE_URL
+        fromDatabase:
+          name: turbocharts-db
+          property: connectionString
+
+databases:
+  - name: turbocharts-db
+    plan: free
+    region: frankfurt
+    databaseName: turbocharts
+    user: turbocharts
+    postgresMajorVersion: "17"
+    ipAllowList: []
